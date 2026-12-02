@@ -31,7 +31,7 @@ public class User {
 	@Column(nullable = false, unique = true)
 	private String email;
 	@Enumerated(EnumType.STRING)
-	private RoleType Role;
+	private RoleType role;
 	
 
 }

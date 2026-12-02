@@ -8,7 +8,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.quiz.dto.LoginRequest;
 import com.quiz.dto.UserRequest;
+import com.quiz.dto.UserResponse;
 import com.quiz.entity.User;
 import com.quiz.enums.RoleType;
 import com.quiz.service.UserService;
@@ -32,5 +34,11 @@ public class UserController {
 		return userService.register(user);
 		
 	}
+    
+    @PostMapping("/login")
+    public ResponseEntity loginUser(@RequestBody LoginRequest request) {
+    	System.out.print(request.getEmail() + " "+ request.getPassword());
+    	return userService.login(request);
+    }
 	
 }

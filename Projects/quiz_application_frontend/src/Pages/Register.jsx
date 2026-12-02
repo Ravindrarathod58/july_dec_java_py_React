@@ -1,6 +1,6 @@
 import { useContext, useState } from "react";
 import { AuthContext } from "../Context/AuthContext.jsx";
-import { useNavigate } from "react-router";
+import { useNavigate, Link } from "react-router";
 function Register() {
   const [userName, setUserName] = useState("");
   const [password, setPassword] = useState("");
@@ -97,10 +97,11 @@ function Register() {
               onChange={(e) => setConfPass(e.target.value)}
             />
           </div>
-          <div>
+          <div className="w-75 d-flex flex-column">
             <button onClick={register} className="btn btn-success">
               Register
             </button>
+            <Link to={"/"}>Already have account? sign in!</Link>
           </div>
         </form>
       </div>
