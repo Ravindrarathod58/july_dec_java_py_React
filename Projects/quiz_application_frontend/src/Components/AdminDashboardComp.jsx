@@ -1,8 +1,15 @@
-import { useState } from "react";
+import { useEffect, useState, useReducer } from "react";
+import TopicCard from "./TopicCard";
+import ViewTopic from "./ViewTopic";
+import { TopicReducer, initialState } from "../Reducers/TopicReducer";
 function AdminDashboardComp() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isViewOpen, setIsViewOpen] = useState(true);
+  const [currentTopic, setCurrentTopic] = useState({});
   const [title, setTitle] = useState();
   const [description, setDescription] = useState();
+  const [allTopics, setAllTopics] = useState([]);
+  const [state, dispatch] = useReducer(TopicReducer, initialState);
   async function addTopic() {
     const payload = {
       title: title,
@@ -25,6 +32,21 @@ function AdminDashboardComp() {
       console.log(error);
     }
   }
+
+  async function getTopics() {
+    try {
+      const res = await fetch("http://localhost:8080/topics/getall");
+      const data = await res.json();
+      setAllTopics(data);
+      dispatch({ type: "GETALL", payload: data });
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
+  useEffect(() => {
+    getTopics();
+  }, [isOpen]);
   return (
     <div className="p-5 ">
       <h5>Admin Dashboard</h5>
@@ -35,6 +57,19 @@ function AdminDashboardComp() {
         >
           Create Topic
         </button>
+      </div>
+      <div
+        style={{ minHeight: "500px" }}
+        className="border border-warning d-flex justify-content-around align-items-start  flex-wrap"
+      >
+        {allTopics.map((topic) => (
+          <TopicCard
+            key={topic.id}
+            topic={topic}
+            isViewOpen={setIsViewOpen}
+            currentTopic={setCurrentTopic}
+          />
+        ))}
       </div>
 
       {isOpen && (
@@ -79,6 +114,10 @@ function AdminDashboardComp() {
             </div>
           </div>
         </div>
+      )}
+
+      {isViewOpen && (
+        <ViewTopic topic={currentTopic} isViewOpen={setIsViewOpen} />
       )}
     </div>
   );
