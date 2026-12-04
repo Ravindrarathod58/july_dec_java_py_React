@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function TopicCard({ topic, isViewOpen, currentTopic }) {
+function TopicCard({ topic, isViewOpen, currentTopic, setDelete }) {
   return (
     <div
       style={{ minWidth: "200px", minHeight: "200px" }}
@@ -19,7 +19,13 @@ function TopicCard({ topic, isViewOpen, currentTopic }) {
         >
           View
         </button>
-        <button className="btn btn-outline-danger">
+        <button
+          className="btn btn-outline-danger"
+          onClick={() => {
+            currentTopic(topic);
+            setDelete(true);
+          }}
+        >
           <span className="bi bi-trash"></span>
         </button>
         <button className="btn btn-outline-primary">

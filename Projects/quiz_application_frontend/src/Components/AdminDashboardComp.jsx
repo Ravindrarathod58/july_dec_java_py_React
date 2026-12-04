@@ -4,11 +4,12 @@ import ViewTopic from "./ViewTopic";
 import { TopicReducer, initialState } from "../Reducers/TopicReducer";
 function AdminDashboardComp() {
   const [isOpen, setIsOpen] = useState(false);
-  const [isViewOpen, setIsViewOpen] = useState(true);
+  const [isViewOpen, setIsViewOpen] = useState(false);
   const [currentTopic, setCurrentTopic] = useState({});
   const [title, setTitle] = useState();
   const [description, setDescription] = useState();
   const [allTopics, setAllTopics] = useState([]);
+  const [isDelete, setIsDelete] = useState(false);
   const [state, dispatch] = useReducer(TopicReducer, initialState);
   async function addTopic() {
     const payload = {
@@ -44,9 +45,21 @@ function AdminDashboardComp() {
     }
   }
 
+  async function deleteTopic() {
+    try {
+      const res = await fetch(
+        "http://localhost:8080/topics/delete/" + currentTopic.id,
+      );
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setIsDelete(false);
+    }
+  }
+
   useEffect(() => {
     getTopics();
-  }, [isOpen]);
+  }, [isOpen, isDelete]);
   return (
     <div className="p-5 ">
       <h5>Admin Dashboard</h5>
@@ -68,6 +81,7 @@ function AdminDashboardComp() {
             topic={topic}
             isViewOpen={setIsViewOpen}
             currentTopic={setCurrentTopic}
+            setDelete={setIsDelete}
           />
         ))}
       </div>
@@ -118,6 +132,28 @@ function AdminDashboardComp() {
 
       {isViewOpen && (
         <ViewTopic topic={currentTopic} isViewOpen={setIsViewOpen} />
+      )}
+
+      {isDelete && (
+        <div
+          className="position-absolute border border-3 border-danger top-0 w-100 min-vh-100 d-flex justify-content-center align-items-center "
+          style={{ left: 0, backdropFilter: "blur(5px)" }}
+        >
+          <div className="bg-white shadow-lg w-25 p-5 rounded-3">
+            <p>Are you sure?</p>
+            <div className="w-100 d-flex justify-content-around">
+              <button className="btn btn-danger w-25" onClick={deleteTopic}>
+                Yes
+              </button>
+              <button
+                className="btn btn-primary w-25"
+                onClick={() => setIsDelete(false)}
+              >
+                No
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

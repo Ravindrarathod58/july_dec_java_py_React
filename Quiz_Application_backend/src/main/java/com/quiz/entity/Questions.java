@@ -1,6 +1,9 @@
 package com.quiz.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -25,8 +28,12 @@ public class Questions {
 	private String correctOption;
 	
 //	foreign key (id) referenced topic(id)
-	@ManyToOne
+	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name="id")
+	@JsonIgnore
 	private TopicEntity topicId;
+	
+	
+//	Getter & setter , toString();
 	
 }
